@@ -3,6 +3,7 @@ package io.github.cupokki.chatkiosk26.common.base;
 import jakarta.persistence.EntityListeners;
 import jakarta.persistence.MappedSuperclass;
 import lombok.Getter;
+import org.hibernate.annotations.SQLRestriction;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
@@ -12,14 +13,18 @@ import java.time.LocalDateTime;
 @Getter
 @MappedSuperclass
 @EntityListeners(AuditingEntityListener.class)
+@SQLRestriction("delete_at IS NULL'")
 public abstract class BaseEntity {
 
     @CreatedDate
-    LocalDateTime createAt;
+    private LocalDateTime createAt;
 
     @LastModifiedDate
-    LocalDateTime updatedAt;
+    private LocalDateTime updatedAt;
 
-    LocalDateTime deletedAt;
+    private LocalDateTime deletedAt;
 
+    public void delete(){
+        deletedAt = LocalDateTime.now();
+    }
 }
