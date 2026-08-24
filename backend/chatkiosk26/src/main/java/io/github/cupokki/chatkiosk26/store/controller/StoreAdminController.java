@@ -10,6 +10,16 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 @Slf4j
 public class StoreAdminController {
+
+//    /**
+//     * 신규 매장 등록
+//     * @return
+//     */
+//    @PostMapping("")
+//    public ResponseEntity<?> get() {
+//        return ResponseEntity.ok().build();
+//    }
+
     /**
      * 신규 메뉴 등록
      * @param storeId

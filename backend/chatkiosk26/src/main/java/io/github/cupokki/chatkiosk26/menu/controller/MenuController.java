@@ -1,6 +1,6 @@
 package io.github.cupokki.chatkiosk26.menu.controller;
 
-import io.github.cupokki.chatkiosk26.category.service.MenuService;
+import io.github.cupokki.chatkiosk26.menu.service.MenuService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;

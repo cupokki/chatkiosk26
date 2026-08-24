@@ -5,15 +5,18 @@ import io.github.cupokki.chatkiosk26.order.repository.OrderRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
+
 @Service
 @RequiredArgsConstructor
 public class OrderService {
 
     private final OrderRepository orderRepository;
 
-    /** 주문 생성 */
-    public void getOrderDetails(Long id) {
-//        orderRepository.getReferenceById(id);
+    /** 주문 단건 상세조회 */
+    public OrderDto.OrderResponse getOrderDetails(Long orderId) {
+        return orderRepository.findOrderById(orderId)
+                .orElseThrow(()-> new RuntimeException());
     }
 
 
@@ -22,9 +25,13 @@ public class OrderService {
         return;
     }
 
-    public void getSalesByPeriod (OrderDto.salesPeriodRequest request) {
-        orderRepository.findTotalSalesByPeriod(request);
-        return;
+    /**
+     * 기간 매출
+     * @param request
+     * @return
+     */
+    public BigDecimal getSalesByPeriod (OrderDto.salesPeriodRequest request) {
+        return orderRepository.findTotalSalesByPeriod(request);
     }
 
 

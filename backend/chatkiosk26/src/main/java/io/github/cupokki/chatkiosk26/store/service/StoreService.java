@@ -15,26 +15,11 @@ import java.util.List;
 public class StoreService {
 
     private final StoreRepository storeRepository;
-    private final CategoryRepository categoryRepository;
-    private final MenuRepository menuRepository;
 
-    public StoreDto getStoreDetail(Long id) {
-        return null;
+    public StoreDto.DetailResponse getStoreDetail(Long id) {
+
+        return storeRepository.findDetailById(id)
+                .orElseThrow(()-> new RuntimeException());
     }
 
-    public StoreDto getStatistics () {
-        return null;
-    }
-
-
-
-
-
-//    public StoreDto addItem() {
-//        return null;
-//    }
-//
-//    public StoreDto updateStock() {
-//        return null;
-//    }
 }
