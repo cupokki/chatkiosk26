@@ -1,5 +1,6 @@
 package io.github.cupokki.chatkiosk26.menu.service;
 
+import io.github.cupokki.chatkiosk26.menu.Menu;
 import io.github.cupokki.chatkiosk26.menu.dto.MenuDto;
 import io.github.cupokki.chatkiosk26.menu.repository.MenuRepository;
 import jakarta.transaction.Transactional;
@@ -24,5 +25,19 @@ public class MenuService {
                 .orElseThrow(() -> new RuntimeException());
 
         menu.delete();
+    }
+
+    @Transactional
+    public Long registerMenu(String storeId, MenuDto.RegisterRequest request) {
+        var newMenu = Menu.builder()
+                .description(request.description())
+                .price(request.price())
+//                .category()
+                .available(false)
+//                .tags()
+                .name(request.name())
+                .build();
+
+        return menuRepository.save(newMenu).getId();
     }
 }

@@ -1,13 +1,12 @@
 package io.github.cupokki.chatkiosk26.menu.controller;
 
+import io.github.cupokki.chatkiosk26.category.dto.CategoryDto;
+import io.github.cupokki.chatkiosk26.menu.dto.MenuDto;
 import io.github.cupokki.chatkiosk26.menu.service.MenuService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/v1")
@@ -27,4 +26,17 @@ public class MenuController {
         var res = menuService.getStoreMenus(storeId);
         return ResponseEntity.ok(res);
     }
+
+
+    /**
+     * 신규 메뉴 등록
+     * @param storeId
+     * @return
+     */
+    @PostMapping("/admin/stores/{storeId:[0-9]+}/categories")
+    public ResponseEntity<?> createMenu(@PathVariable String storeId, @RequestBody MenuDto.RegisterRequest request) {
+        var menuId = menuService.registerMenu(storeId, request);
+        return ResponseEntity.ok(menuId);
+    }
+
 }
