@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class StoreChatbotService {
 
-    private final ChatClient chatClient;;
+    private final ChatClient chatClient;
 
     public String chat(String chatId, String userMessage) {
         String context = "SOMETHING FROM RAG, MEMONRY";

@@ -20,15 +20,6 @@ public class StoreAdminController {
 //        return ResponseEntity.ok().build();
 //    }
 
-    /**
-     * 신규 메뉴 등록
-     * @param storeId
-     * @return
-     */
-    @GetMapping("/admin/stores/{storeId}/categories")
-    public ResponseEntity<?> getCategories(@PathVariable String storeId) {
-        return ResponseEntity.ok().build();
-    }
 
     /**
      * QueryDSL 동적 메뉴 검색
