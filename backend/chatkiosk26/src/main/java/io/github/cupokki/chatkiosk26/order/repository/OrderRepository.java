@@ -6,10 +6,12 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
+import java.util.concurrent.Future;
 
 @Repository
 public interface OrderRepository extends JpaRepository<Order, Integer>, OrderRepositoryCustom {
 
     Optional<OrderDto.OrderResponse> findOrderById(Long orderId);
 
+    Optional<Order> findById(Long id);
 }

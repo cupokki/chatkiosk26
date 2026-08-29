@@ -28,4 +28,6 @@ public class Order extends BaseEntity {
 
         LocalDateTime orderedAt;
 
+        public void addMenu(OrderItem menu) {
+        }
 }

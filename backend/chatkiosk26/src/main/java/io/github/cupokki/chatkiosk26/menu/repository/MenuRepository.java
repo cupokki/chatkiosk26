@@ -11,4 +11,7 @@ public interface MenuRepository extends JpaRepository<Menu, Long> {
     List<MenuDto.StoreMenusResponse> findMenusByStoreId(Long storeId);
 
     Optional<Menu> findByIdAndStoreId (Long id,  Long storeId);
+
+    //TODO : To vector search
+    Optional<Menu> findByName(String menuName);
 }
