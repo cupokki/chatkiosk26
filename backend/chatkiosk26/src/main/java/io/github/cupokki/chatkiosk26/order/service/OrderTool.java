@@ -6,9 +6,9 @@ import io.github.cupokki.chatkiosk26.order.repository.OrderRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.ai.chat.model.ToolContext;
 import org.springframework.ai.tool.annotation.Tool;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Component;
 
-import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -31,10 +31,10 @@ public class OrderTool {
      * 추가된 메뉴 검색 툴
      */
     @Tool(description = "사용자가 요청한 메뉴 키워드로 현재 매장에서 판매 중인 실제 메뉴 목록을 검색합니다. 메뉴를 장바구니에 담거나 수정하기 전에 반드시 이 도구로 정확한 menuId를 먼저 확인해야 합니다.")
-    public List<OrderChatDto.MenuSearchResponse> searchMenus(OrderChatDto.SearchMenuInput input) {
+    @Cacheable(value = "order_cache", key = "#input.chatId")
+    public OrderChatDto.MenuSearchResponse searchMenus(OrderChatDto.SearchMenuInput input) {
         // QueryDSL이나 Like 검색을 통해 유저 단어가 포함된 활성 메뉴 목록을 RDB에서 실시간 조회
-//        menuRepository.findByName(input.keyword());
-        return null;
+        return menuRepository.findByName(input.keyword()).orElse(null);
     }
 
 
