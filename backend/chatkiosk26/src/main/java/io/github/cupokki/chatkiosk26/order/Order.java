@@ -17,10 +17,9 @@ public class Order extends BaseEntity {
         @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
         Long id;
 
-        @OneToOne(fetch = FetchType.LAZY)
+        @ManyToOne(fetch = FetchType.LAZY)
         Store store;
 
-//        @OneToMany(mappedBy = "order_item_id")
         @OneToMany(fetch = FetchType.LAZY)
         List<OrderItem> orderItems;
 

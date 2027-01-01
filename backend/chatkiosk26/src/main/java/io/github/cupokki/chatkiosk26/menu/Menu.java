@@ -20,10 +20,10 @@ public class Menu extends BaseEntity {
 
         String name;
 
-        @OneToOne(fetch = FetchType.LAZY)
+        @ManyToOne(fetch = FetchType.LAZY)
         Store store;
 
-        @OneToOne(fetch = FetchType.LAZY)
+        @ManyToOne(fetch = FetchType.LAZY)
         Category category;
 
         @OneToMany(cascade = CascadeType.ALL)
