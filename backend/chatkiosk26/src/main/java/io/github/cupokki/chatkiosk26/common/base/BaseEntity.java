@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
 @Getter
 @MappedSuperclass
 @EntityListeners(AuditingEntityListener.class)
-@SQLRestriction("delete_at IS NULL'")
+@SQLRestriction("deleted_at IS NULL'")
 public abstract class BaseEntity {
 
     @CreatedDate

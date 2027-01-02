@@ -18,9 +18,10 @@ public class Order extends BaseEntity {
         Long id;
 
         @ManyToOne(fetch = FetchType.LAZY)
+        @JoinColumn(name = "store_id")
         Store store;
 
-        @OneToMany(fetch = FetchType.LAZY)
+        @OneToMany(fetch = FetchType.LAZY, mappedBy = "order")
         List<OrderItem> orderItems;
 
         String status;
